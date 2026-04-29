@@ -1,0 +1,19 @@
+# Auto-generated MATLAB project metadata
+resources/
+
+# Compiled standalone app output
+StandaloneDesktopApp1/
+
+# Demo folder (sample data lives in data/)
+demos/
+docs/
+
+# Claude Code config
+.claude/
+CLAUDE.md
+
+# Tests folder
+tests/
+
+# Helper scripts
+generate_branding.m
