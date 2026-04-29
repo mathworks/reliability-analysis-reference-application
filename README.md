@@ -1,126 +1,82 @@
-# ReliabilityMAT - MATLAB Reliability Analysis Toolkit
+# Reliability Analysis Reference Application
 
-A production-ready MATLAB R2025b reliability engineering toolkit for senior engineers in automotive, aerospace, electronics, and semiconductor industries.
+A MATLAB&reg; reference application for reliability engineering workflows — life distribution fitting, accelerated life testing (ALT), field risk assessment, and reliability statistics.
 
-## Overview
+Built for reliability engineers in automotive, aerospace, electronics, and semiconductor industries who need to go beyond point-and-click tools and integrate reliability analysis into scriptable, repeatable workflows.
 
-ReliabilityMAT provides four integrated modules covering the complete reliability analysis workflow:
+![MATLAB](https://img.shields.io/badge/MATLAB-R2020b%2B-blue)
 
-1. **Reliability Statistics** (`+reliability/+stats/`) — Sample size, confidence intervals, Fisher's exact test
-2. **Life Distribution Fitting** (`+reliability/+lifedist/`) — Weibull, Lognormal, Exponential with censored data
-3. **Acceleration Modeling** (`+reliability/+acceleration/`) — Arrhenius, Black's equation, Coffin-Manson
-4. **Field Risk Assessment** (`+reliability/+fieldrisk/`) — Monte Carlo simulation, sensitivity analysis
+## Setup
 
-## Requirements
-
-- MATLAB R2020b or later (R2025b recommended)
-- Statistics and Machine Learning Toolbox
-
-## Installation
-
-1. Clone or download this repository
-2. Add the repository root to your MATLAB path:
+1. Clone this repository
+2. Open MATLAB&reg; and navigate to the repository root
+3. Add the root folder to your MATLAB&reg; path:
    ```matlab
    addpath('/path/to/Reliability-MATLAB');
    ```
+4. Run the main app:
+   ```matlab
+   ReliabilityMAT
+   ```
 
-## Quick Start
+### MathWorks Products (https://www.mathworks.com)
 
-### Sample Size Determination
+Requires MATLAB&reg; release R2020b or newer (R2025b recommended)
+- [Statistics and Machine Learning Toolbox&trade;](https://www.mathworks.com/products/statistics.html)
+
+## Getting Started
+
+Launch the app from the MATLAB&reg; command window:
+
 ```matlab
-% Zero-failure demonstration: R=0.99 at 90% confidence
-result = reliability.stats.sampleSize(0.99, 0.90);
-fprintf('Required sample size: %d\n', result.n);  % 230
+ReliabilityMAT
 ```
 
-### Weibull Fitting with Censored Data
-```matlab
-rng(1); times = wblrnd(1000, 2, 100, 1);
-censored = times > 800; times = min(times, 800);
-fit = reliability.lifedist.fitWeibull(times, censored);
-fprintf('β = %.2f, η = %.0f\n', fit.shape, fit.scale);
-```
+The main launcher provides access to four modules:
 
-### Arrhenius Acceleration Modeling
-```matlab
-af = reliability.acceleration.accelerationFactor('arrhenius', 55, 125, 'Ea', 0.7);
-fprintf('Acceleration Factor: %.1f×\n', af.AF);
-```
+1. **Reliability Statistics** — Sample size determination, zero-failure testing, confidence intervals
+2. **Life Distribution Fitting** — Fit Weibull, Lognormal, or Exponential distributions to time-to-failure data with censoring support
+3. **Acceleration Modeling** — Import ALT data, fit an Arrhenius model, calculate acceleration factors, and project reliability at use conditions
+4. **Field Risk Assessment** — Estimate field failure probability and PPM using Monte Carlo simulation
 
-### Field Risk Assessment
-```matlab
-stressDist = struct('type', 'discrete', 'values', [25 55 85], ...
-    'probabilities', [0.5 0.3 0.2]);
-risk = reliability.fieldrisk.fieldFailureProbability(altResult, stressDist, ...
-    'MissionTime', 50000, 'Shape', 2);
-fprintf('PPM: %.0f\n', risk.ppm);
-```
+Each module accepts CSV or Excel data files. Two sample datasets are included in the `data/` folder to get started.
 
 ## Repository Structure
 
 ```
 Reliability-MATLAB/
-├── +reliability/              # Business logic packages
-│   ├── +stats/                # Module 1: Statistics tools
-│   │   ├── sampleSize.m
-│   │   ├── zeroFailureTest.m
-│   │   ├── confidenceInterval.m
-│   │   ├── fisherExactTest.m
-│   │   └── binomialReliability.m
-│   ├── +lifedist/             # Module 2: Life distribution fitting
-│   │   ├── fitWeibull.m
-│   │   ├── fitLognormal.m
-│   │   ├── fitExponential.m
-│   │   ├── kaplanMeier.m
-│   │   ├── goodnessOfFit.m
-│   │   ├── compareDistributions.m
-│   │   └── probabilityPlot.m
-│   ├── +acceleration/         # Module 3: Acceleration models
-│   │   ├── arrhenius.m
-│   │   ├── blackEquation.m
-│   │   ├── coffinManson.m
-│   │   ├── accelerationFactor.m
-│   │   ├── commonShapeTest.m
-│   │   └── multiTempRegression.m
-│   ├── +fieldrisk/            # Module 4: Field risk assessment
-│   │   ├── fieldFailureProbability.m
-│   │   ├── monteCarloSimulation.m
-│   │   ├── sensitivityAnalysis.m
-│   │   ├── useConditionProjection.m
-│   │   └── singleStressIntegration.m
-│   ├── +io/                   # Data import/export
-│   │   ├── importData.m
-│   │   ├── exportData.m
-│   │   └── createTemplate.m
-│   └── +utils/                # Core utilities
-│       └── ReliabilityData.m
-├── app/                       # UI layer (App Designer - built manually)
-│   └── README.md
-├── tests/
-│   ├── unit_tests/            # 80+ unit tests
-│   ├── validation/            # Parameter recovery tests
-│   └── data/                  # Test data files
-├── demos/
-│   ├── aerospace_defense/     # Avionics & gyroscope workflows
-│   └── automotive/            # EV battery & inverter workflows
-├── docs/
-├── README.md
-└── CLAUDE.md
+├── +reliability/              % Business logic packages
+│   ├── +stats/                % Sample size, confidence intervals, Fisher's exact test
+│   ├── +lifedist/             % Weibull, Lognormal, Exponential with censored data
+│   ├── +acceleration/         % Arrhenius acceleration modeling
+│   ├── +fieldrisk/            % Monte Carlo simulation, sensitivity analysis
+│   ├── +io/                   % Data import/export
+│   └── +utils/                % Core utilities
+├── app/                       % App Designer interactive UIs
+│   ├── ReliabilityMAT.mlapp   % Main launcher
+│   ├── Life_Distribution_Fitting.mlapp
+│   ├── Acceleration_Modeling.mlapp
+│   ├── Field_risk_assess.mlapp
+│   └── Statistics.mlapp
+├── data/                      % Sample datasets
+│   ├── ev_battery_Life_distribution.csv
+│   └── ev_inverter_ALT.csv
+└── README.md
 ```
 
 ## Module Reference
 
-### Module 1: Reliability Statistics (`+reliability/+stats/`)
+### Reliability Statistics (`+reliability/+stats/`)
 
 | Function | Description |
 |---|---|
-| `sampleSize(R, C)` | Compute sample size for zero-failure reliability demonstration |
-| `zeroFailureTest(n, R)` | Evaluate demonstrated reliability from zero-failure test |
+| `sampleSize(R, C)` | Sample size for zero-failure reliability demonstration |
+| `zeroFailureTest(n, R)` | Demonstrated reliability from zero-failure test |
 | `confidenceInterval(data, C)` | Confidence intervals for reliability parameters |
-| `fisherExactTest(table)` | Fisher's exact test for 2×2 contingency tables |
+| `fisherExactTest(table)` | Fisher's exact test for 2x2 contingency tables |
 | `binomialReliability(n, f, C)` | Binomial reliability estimation with confidence bounds |
 
-### Module 2: Life Distribution Fitting (`+reliability/+lifedist/`)
+### Life Distribution Fitting (`+reliability/+lifedist/`)
 
 | Function | Description |
 |---|---|
@@ -132,65 +88,27 @@ Reliability-MATLAB/
 | `compareDistributions(times, censored)` | Compare multiple distribution fits using AIC/BIC |
 | `probabilityPlot(times, censored, dist)` | Probability plot with fitted line and confidence bands |
 
-### Module 3: Acceleration Modeling (`+reliability/+acceleration/`)
+### Acceleration Modeling (`+reliability/+acceleration/`)
 
 | Function | Description |
 |---|---|
 | `arrhenius(temps, times)` | Arrhenius model parameter estimation |
-| `blackEquation(J, times)` | Black's equation for electromigration |
-| `coffinManson(dT, times)` | Coffin-Manson thermal cycling model |
-| `accelerationFactor(model, use, test)` | Compute acceleration factor between use and test conditions |
+| `accelerationFactor(model, use, test)` | Acceleration factor between use and test conditions |
 | `commonShapeTest(datasets)` | Likelihood ratio test for common Weibull shape across stresses |
 | `multiTempRegression(temps, datasets)` | Multi-temperature Weibull regression |
 
-### Module 4: Field Risk Assessment (`+reliability/+fieldrisk/`)
+### Field Risk Assessment (`+reliability/+fieldrisk/`)
 
 | Function | Description |
 |---|---|
-| `fieldFailureProbability(model, stressDist)` | Estimate field failure probability and PPM |
+| `fieldFailureProbability(model, stressDist)` | Field failure probability and PPM estimate |
 | `monteCarloSimulation(model, stressDist, N)` | Monte Carlo simulation of field failures |
-| `sensitivityAnalysis(model, params)` | Tornado chart sensitivity analysis of parameters |
-| `useConditionProjection(model, profile)` | Project reliability under field use conditions |
+| `sensitivityAnalysis(model, params)` | Tornado chart sensitivity analysis |
+| `useConditionProjection(model, profile)` | Reliability projection under field use conditions |
 | `singleStressIntegration(model, stressDist)` | Numerical integration over single stress distribution |
-
-## Demo Workflows
-
-### Aerospace & Defense
-- **Avionics Power Supply ALT** — 60 units, 3 temperatures, full Arrhenius-Weibull workflow
-- **Gyroscope Bearing Survival** — 200+ observations, KM estimation, distribution comparison
-- **Harsh Environment Field Risk** — Bimodal temperature profile, Monte Carlo simulation
-
-### Automotive
-- **EV Battery Warranty** — 60 vehicles, 70% censored, warranty exposure prediction
-- **EV Inverter ALT** — 90 units IGBT wire bond fatigue, Arrhenius acceleration
-- **EV Field Risk** — Bimodal duty cycle, city vs highway risk comparison
-
-## Running Tests
-
-```matlab
-% Run all tests
-results = runtests('tests', 'IncludeSubfolders', true);
-
-% Run specific test suite
-results = runtests('tests/unit_tests/test_weibull_fit.m');
-
-% Run validation tests only
-results = runtests('tests/validation');
-```
-
-## Architecture
-
-All computation lives in `+reliability/` packages. The design supports three access modes:
-1. **App Designer UI** — Callbacks extract data → call business logic → update UI
-2. **Script/Command Line** — Direct function calls from MATLAB scripts
-3. **Programmatic/Agentic** — Functions callable from AI agents or automated pipelines
-
-## Roadmap
-
-Additional acceleration models (Eyring, Power Law, Coffin-Manson)
-
-Additional life distributions (Normal, Gamma)
 
 ## License
 
-Copyright MathWorks (c) 2026. All rights reserved.
+The license is available in the License.txt file in this repository.
+
+Copyright 2025 The MathWorks, Inc.
