@@ -70,6 +70,6 @@ Reliability-MATLAB/
 
 ## License
 
-The license is available in the License.txt file in this repository.
+The license is available in the [LICENSE.md](LICENSE.md) file in this repository.
 
 Copyright 2025 The MathWorks, Inc.
