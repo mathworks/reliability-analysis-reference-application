@@ -6,6 +6,10 @@ Built for reliability engineers in automotive, aerospace, electronics, and semic
 
 ![MATLAB](https://img.shields.io/badge/MATLAB-R2020b%2B-blue)
 
+![Main Launcher](Scr-main.png)
+
+![Field Risk Assessment](Scr_Field_Risk_Assessment.png)
+
 ## Setup
 
 1. Clone this repository
@@ -63,49 +67,6 @@ Reliability-MATLAB/
 │   └── ev_inverter_ALT.csv
 └── README.md
 ```
-
-## Module Reference
-
-### Reliability Statistics (`+reliability/+stats/`)
-
-| Function | Description |
-|---|---|
-| `sampleSize(R, C)` | Sample size for zero-failure reliability demonstration |
-| `zeroFailureTest(n, R)` | Demonstrated reliability from zero-failure test |
-| `confidenceInterval(data, C)` | Confidence intervals for reliability parameters |
-| `fisherExactTest(table)` | Fisher's exact test for 2x2 contingency tables |
-| `binomialReliability(n, f, C)` | Binomial reliability estimation with confidence bounds |
-
-### Life Distribution Fitting (`+reliability/+lifedist/`)
-
-| Function | Description |
-|---|---|
-| `fitWeibull(times, censored)` | MLE fitting of Weibull distribution with censored data |
-| `fitLognormal(times, censored)` | MLE fitting of Lognormal distribution with censored data |
-| `fitExponential(times, censored)` | MLE fitting of Exponential distribution with censored data |
-| `kaplanMeier(times, censored)` | Kaplan-Meier nonparametric survival estimation |
-| `goodnessOfFit(times, censored, dist)` | Anderson-Darling and KS goodness-of-fit tests |
-| `compareDistributions(times, censored)` | Compare multiple distribution fits using AIC/BIC |
-| `probabilityPlot(times, censored, dist)` | Probability plot with fitted line and confidence bands |
-
-### Acceleration Modeling (`+reliability/+acceleration/`)
-
-| Function | Description |
-|---|---|
-| `arrhenius(temps, times)` | Arrhenius model parameter estimation |
-| `accelerationFactor(model, use, test)` | Acceleration factor between use and test conditions |
-| `commonShapeTest(datasets)` | Likelihood ratio test for common Weibull shape across stresses |
-| `multiTempRegression(temps, datasets)` | Multi-temperature Weibull regression |
-
-### Field Risk Assessment (`+reliability/+fieldrisk/`)
-
-| Function | Description |
-|---|---|
-| `fieldFailureProbability(model, stressDist)` | Field failure probability and PPM estimate |
-| `monteCarloSimulation(model, stressDist, N)` | Monte Carlo simulation of field failures |
-| `sensitivityAnalysis(model, params)` | Tornado chart sensitivity analysis |
-| `useConditionProjection(model, profile)` | Reliability projection under field use conditions |
-| `singleStressIntegration(model, stressDist)` | Numerical integration over single stress distribution |
 
 ## License
 
