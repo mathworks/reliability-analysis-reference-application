@@ -2,7 +2,6 @@
 
 A MATLAB&reg; reference application for reliability engineering workflows — life distribution fitting, accelerated life testing (ALT), field risk assessment, and reliability statistics.
 
-
 ![MATLAB](https://img.shields.io/badge/MATLAB-R2020b%2B-blue)
 
 ![Main Launcher](Scr-main.png)
@@ -98,4 +97,4 @@ The license is available in the [LICENSE.md](LICENSE.md) file in this repository
 
 [MATLAB Central](https://www.mathworks.com/matlabcentral)
 
-Copyright 2025 The MathWorks, Inc.
+Copyright 2026 The MathWorks, Inc.
