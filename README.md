@@ -2,7 +2,6 @@
 
 A MATLAB&reg; reference application for reliability engineering workflows — life distribution fitting, accelerated life testing (ALT), field risk assessment, and reliability statistics.
 
-Built for reliability engineers in automotive, aerospace, electronics, and semiconductor industries who need to go beyond point-and-click tools and integrate reliability analysis into scriptable, repeatable workflows.
 
 ![MATLAB](https://img.shields.io/badge/MATLAB-R2020b%2B-blue)
 
@@ -49,14 +48,12 @@ The main launcher provides access to four modules:
 
 Each module accepts CSV or Excel data files. Sample datasets are included in the `data/` folder to get started.
 
-## Examples
+## Sample Data
 
-Industry-specific demo workflows are in the [`demos/`](demos/) folder:
+Two simulated datasets are included in `data/` that serve as example inputs for the Life Distribution Fitting and Acceleration Modeling modules:
 
-- **Automotive** — EV battery warranty analysis, inverter ALT modeling, brake field risk assessment
-- **Aerospace & Defense** — Avionics power supply qualification, gyroscope life testing, harsh-environment field risk
-
-Each demo includes a technical guide, sample dataset, and step-by-step walkthrough.
+- `ev_battery_Life_distribution.csv` — EV battery time-to-failure data
+- `ev_inverter_ALT.csv` — EV inverter accelerated life test data at multiple temperatures
 
 ## Repository Structure
 
@@ -79,11 +76,7 @@ Reliability-MATLAB/
 |   +-- unit_tests/            % Functional correctness and app compatibility
 |   +-- validation/            % Parameter recovery against known values
 |   +-- tests.md               % Test documentation
-+-- demos/                     % Industry demo workflows
-|   +-- automotive/
-|   +-- aerospace_defense/
 +-- data/                      % Sample datasets
-+-- docs/                      % Technical documentation
 +-- README.md
 ```
 
