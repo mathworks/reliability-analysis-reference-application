@@ -12,8 +12,8 @@ docs/
 .claude/
 CLAUDE.md
 
-# Tests folder
-tests/
+# MATLAB Project File
+Reliability-MATLAB.prj
 
 # Helper scripts
 generate_branding.m

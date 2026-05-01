@@ -28,6 +28,10 @@ Built for reliability engineers in automotive, aerospace, electronics, and semic
 Requires MATLAB&reg; release R2020b or newer (R2025b recommended)
 - [Statistics and Machine Learning Toolbox&trade;](https://www.mathworks.com/products/statistics.html)
 
+### 3rd Party Products
+
+None.
+
 ## Getting Started
 
 Launch the app from the MATLAB&reg; command window:
@@ -43,33 +47,62 @@ The main launcher provides access to four modules:
 3. **Acceleration Modeling** — Import ALT data, fit an Arrhenius model, calculate acceleration factors, and project reliability at use conditions
 4. **Field Risk Assessment** — Estimate field failure probability and PPM using Monte Carlo simulation
 
-Each module accepts CSV or Excel data files. Two sample datasets are included in the `data/` folder to get started.
+Each module accepts CSV or Excel data files. Sample datasets are included in the `data/` folder to get started.
+
+## Examples
+
+Industry-specific demo workflows are in the [`demos/`](demos/) folder:
+
+- **Automotive** — EV battery warranty analysis, inverter ALT modeling, brake field risk assessment
+- **Aerospace & Defense** — Avionics power supply qualification, gyroscope life testing, harsh-environment field risk
+
+Each demo includes a technical guide, sample dataset, and step-by-step walkthrough.
 
 ## Repository Structure
 
 ```
 Reliability-MATLAB/
-├── +reliability/              % Business logic packages
-│   ├── +stats/                % Sample size, confidence intervals, Fisher's exact test
-│   ├── +lifedist/             % Weibull, Lognormal, Exponential with censored data
-│   ├── +acceleration/         % Arrhenius acceleration modeling
-│   ├── +fieldrisk/            % Monte Carlo simulation, sensitivity analysis
-│   ├── +io/                   % Data import/export
-│   └── +utils/                % Core utilities
-├── app/                       % App Designer interactive UIs
-│   ├── ReliabilityMAT.mlapp   % Main launcher
-│   ├── Life_Distribution_Fitting.mlapp
-│   ├── Acceleration_Modeling.mlapp
-│   ├── Field_risk_assess.mlapp
-│   └── Statistics.mlapp
-├── data/                      % Sample datasets
-│   ├── ev_battery_Life_distribution.csv
-│   └── ev_inverter_ALT.csv
-└── README.md
++-- +reliability/              % Function packages (all business logic)
+|   +-- +stats/                % Sample size, confidence intervals, Fisher's exact test
+|   +-- +lifedist/             % Weibull, Lognormal, Exponential fitting; Kaplan-Meier; GOF
+|   +-- +acceleration/         % Arrhenius acceleration modeling
+|   +-- +fieldrisk/            % Monte Carlo simulation, sensitivity analysis
+|   +-- +io/                   % Data import/export (CSV, Excel)
+|   +-- +utils/                % ReliabilityData class, distribution helpers
++-- app/                       % App Designer interactive UIs
+|   +-- ReliabilityMAT.mlapp   % Main launcher
+|   +-- Life_Distribution_Fitting.mlapp
+|   +-- Acceleration_Modeling.mlapp
+|   +-- Field_risk_assess.mlapp
+|   +-- Statistics.mlapp
++-- tests/                     % Test suite (264 tests)
+|   +-- unit_tests/            % Functional correctness and app compatibility
+|   +-- validation/            % Parameter recovery against known values
+|   +-- tests.md               % Test documentation
++-- demos/                     % Industry demo workflows
+|   +-- automotive/
+|   +-- aerospace_defense/
++-- data/                      % Sample datasets
++-- docs/                      % Technical documentation
++-- README.md
 ```
+
+## Testing
+
+Run the full test suite (264 tests):
+
+```matlab
+results = runtests('tests', 'IncludeSubfolders', true);
+```
+
+See [`tests/tests.md`](tests/tests.md) for test categories, coverage details, and the complete test file index.
 
 ## License
 
 The license is available in the [LICENSE.md](LICENSE.md) file in this repository.
+
+## Community Support
+
+[MATLAB Central](https://www.mathworks.com/matlabcentral)
 
 Copyright 2025 The MathWorks, Inc.
