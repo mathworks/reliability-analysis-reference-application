@@ -12,9 +12,14 @@ A MATLAB&reg; reference application for reliability engineering workflows — li
 
 1. Clone this repository
 2. Open MATLAB&reg; and navigate to the repository root
-3. Add the root folder to your MATLAB&reg; path:
+3. Add the repository folders to your MATLAB&reg; path:
    ```matlab
    addpath('/path/to/Reliability-MATLAB');
+   addpath('/path/to/Reliability-MATLAB/app');
+   ```
+   Or add all subfolders at once:
+   ```matlab
+   addpath(genpath('/path/to/Reliability-MATLAB'));
    ```
 4. Run the main app:
    ```matlab

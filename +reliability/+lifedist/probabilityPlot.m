@@ -125,6 +125,11 @@ function [hFig, plotData] = probabilityPlot(data, varargin)
         [~, lowerY] = transformCoords(tBnd, fLower(validBoth), distribution);
         [xBnd, upperY] = transformCoords(tBnd, fUpper(validBoth), distribution);
 
+        % Enforce non-crossing after coordinate transform
+        tmp = min(lowerY, upperY);
+        upperY = max(lowerY, upperY);
+        lowerY = tmp;
+
         plot(axHandle, xBnd, lowerY, 'k--', 'LineWidth', 0.8, ...
             'DisplayName', sprintf('%.0f%% bounds', confidence*100));
         plot(axHandle, xBnd, upperY, 'k--', 'LineWidth', 0.8, ...
