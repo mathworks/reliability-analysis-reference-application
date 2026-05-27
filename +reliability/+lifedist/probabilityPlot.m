@@ -53,7 +53,7 @@ function [hFig, plotData] = probabilityPlot(data, varargin)
     end
     probplot(axHandle, distribution, times, censored);
     grid(axHandle, 'on');
-    legend(axHandle, {'Data', 'Quantile Line'}, 'Location', 'southeast');
+    legend(axHandle, {'Quantile Line', 'Data'}, 'Location', 'southeast');
 
     if ~isempty(titleStr)
         title(axHandle, titleStr);
