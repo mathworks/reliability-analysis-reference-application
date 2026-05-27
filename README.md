@@ -59,7 +59,7 @@ Two simulated datasets are included in `data/` that serve as example inputs for 
 
 ## Example Workflows
 
-A typical "happy path" for each module. These are starting points for your own analyses, not the only way to use the apps.
+A worked example for each module — **Problem**, **Workflow**, **Result**. These are starting points for your own analyses, not the only way to use the apps.
 
 ### 1. Reliability Statistics — Plan a demonstration test
 
