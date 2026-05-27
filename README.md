@@ -126,23 +126,9 @@ Reliability-MATLAB/
 |   +-- Acceleration_Modeling.mlapp
 |   +-- Field_risk_assess.mlapp
 |   +-- Statistics.mlapp
-+-- tests/                     % Test suite (264 tests)
-|   +-- unit_tests/            % Functional correctness and app compatibility
-|   +-- validation/            % Parameter recovery against known values
-|   +-- tests.md               % Test documentation
 +-- data/                      % Sample datasets
 +-- README.md
 ```
-
-## Testing
-
-Run the full test suite (264 tests):
-
-```matlab
-results = runtests('tests', 'IncludeSubfolders', true);
-```
-
-See [`tests/tests.md`](tests/tests.md) for test categories, coverage details, and the complete test file index.
 
 ## License
 
