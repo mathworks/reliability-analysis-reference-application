@@ -54,27 +54,12 @@ function result = binomialReliability(failures, total, varargin)
             'Number of failures (%d) cannot exceed total (%d).', failures, total);
     end
 
-    % --- Point estimates ---
-    unreliability = failures / total;
+    % --- Point estimates with Clopper-Pearson Intervals ---
+    [unreliability, bounds] = binofit(failures, total, 1 - confidence);
+    lowerUnreliability = bounds(1);
+    upperUnreliability = bounds(2);
     reliabilityEst = 1 - unreliability;
-
-    % --- Clopper-Pearson interval on unreliability ---
-    alpha = 1 - confidence;
-
-    % Lower bound on unreliability
-    if failures == 0
-        lowerUnreliability = 0;
-    else
-        lowerUnreliability = betainv(alpha/2, failures, total - failures + 1);
-    end
-
-    % Upper bound on unreliability
-    if failures == total
-        upperUnreliability = 1;
-    else
-        upperUnreliability = betainv(1 - alpha/2, failures + 1, total - failures);
-    end
-
+    
     % --- Transform to reliability bounds ---
     lowerReliability = 1 - upperUnreliability;
     upperReliability = 1 - lowerUnreliability;

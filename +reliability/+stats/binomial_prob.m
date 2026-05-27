@@ -3,12 +3,12 @@ function result = binomial_prob(k, n, p, varargin)
 %   result = binomial_prob(k, n, p)
 %
 %   The app expects PMF, CDF, mean, variance, std for B(n, p) at k.
-
-    result.pmf      = binopdf(k, n, p);          % P(X = k)
-    result.cdf      = binocdf(k, n, p);           % P(X <= k)
-    result.mean     = n * p;                       % E[X]
-    result.variance = n * p * (1 - p);             % Var(X)
-    result.std      = sqrt(result.variance);       % Std(X)
+    pd = makedist('Binomial', 'N', n, 'p', p);
+    result.pmf      = pdf(pd, k);             % P(X = k)
+    result.cdf      = cdf(pd, k);             % P(X <= k)
+    result.mean     = mean(pd);               % E[X]
+    result.variance = var(pd);                % Var(X)
+    result.std      = sqrt(result.variance);  % Std(X)
 
     % Also include reliability-style fields for backward compat
     result.reliability      = 1 - p;
