@@ -44,44 +44,37 @@ function result = fitExponential(data, varargin)
     parse(p, nvArgs{:});
     confidence = p.Results.Confidence;
 
-    alpha = 1 - confidence;
-
-    % --- Fit using MATLAB's expfit (returns mean = 1/lambda) ---
-    [muhat, muci] = expfit(times, alpha, double(censored));
-    meanLife = muhat;
+    % --- Fit distribution ---
+    pd = fitdist(times, 'Exponential', "Censoring", censored);
+    meanLife = pd.mu;
     lambda   = 1 / meanLife;
 
     % Confidence bounds on mean life and rate
+    alpha = 1 - confidence;
+    muci = paramci(pd, Alpha=alpha);
     meanLifeBounds = muci(:)';           % [lower, upper]
     rateBounds     = 1 ./ fliplr(meanLifeBounds); % invert & flip for rate
 
-    % --- Log-likelihood ---
-    t = times(:);
-    c = censored(:);
-
-    llUncensored = sum(log(lambda) - lambda .* t(~c));
-    llCensored   = sum(-lambda .* t(c));
-    LL = llUncensored + llCensored;
-
     % --- Information criteria ---
     k = 1; % number of parameters
-    n = numel(t);
-    AIC = -2*LL + 2*k;
-    BIC = -2*LL + k*log(n);
+    n = numel(times);
+    nll = negloglik(pd);
+    AIC = 2*nll + 2*k;
+    BIC = 2*nll + k*log(n);
 
     % --- Assemble result ---
     result.distribution   = 'Exponential';
     result.rate           = lambda;
     result.meanLife       = meanLife;
-    result.logLikelihood  = LL;
+    result.logLikelihood  = -nll;
     result.AIC            = AIC;
     result.BIC            = BIC;
     result.rateBounds     = rateBounds;
     result.meanLifeBounds = meanLifeBounds;
     result.confidence     = confidence;
     result.nTotal         = n;
-    result.nFailed        = sum(~c);
-    result.nCensored      = sum(c);
+    result.nFailed        = sum(~censored);
+    result.nCensored      = n - result.nFailed;
 end
 
 %--------------------------------------------------------------------------

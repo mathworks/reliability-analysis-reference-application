@@ -19,11 +19,6 @@ function result = weibull_fit(time, censor, varargin)
     result.n_failed       = result.nFailed;
     result.n_censored     = result.nCensored;
 
-    % Approximate standard errors from confidence bounds
-    z = norminv((1 + result.confidence) / 2);
-    result.shape_se = (result.shapeBounds(2) - result.shapeBounds(1)) / (2 * z);
-    result.scale_se = (result.scaleBounds(2) - result.scaleBounds(1)) / (2 * z);
-
     % Goodness-of-fit tests
     gof = reliability.lifedist.goodnessOfFit(time, double(censor), 'Weibull', result);
     result.ad_statistic = gof.andersonDarling;

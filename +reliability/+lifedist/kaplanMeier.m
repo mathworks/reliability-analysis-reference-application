@@ -40,98 +40,7 @@ function result = kaplanMeier(data, varargin)
         @(x) isscalar(x) && isnumeric(x) && x > 0 && x < 1);
     parse(p, nvArgs{:});
     confidence = p.Results.Confidence;
-
-    z = norminv(1 - (1 - confidence)/2);
-
-    % --- Sort data ---
-    t = times(:);
-    c = censored(:);
-    [t, sortIdx] = sort(t);
-    c = c(sortIdx);
-
-    n = numel(t);
-
-    % --- Find unique times and classify events/censored at each ---
-    allTimes = unique(t);
-    nTimes = numel(allTimes);
-
-    eventTimes  = zeros(nTimes, 1);
-    nEvents     = zeros(nTimes, 1);
-    nCensAtTime = zeros(nTimes, 1);
-
-    for i = 1:nTimes
-        mask = (t == allTimes(i));
-        eventTimes(i)  = allTimes(i);
-        nEvents(i)     = sum(mask & ~c);
-        nCensAtTime(i) = sum(mask & c);
-    end
-
-    % --- Kaplan-Meier estimator ---
-    atRisk  = zeros(nTimes, 1);
-    surv    = zeros(nTimes, 1);
-    cumRisk = n; % running count of subjects at risk
-
-    % Greenwood cumulative sum for variance
-    greenwoodSum = zeros(nTimes, 1);
-    Sprev = 1;
-
-    % Only keep time points where events occur for the KM curve,
-    % but censored-only times affect the at-risk count
-    keepIdx = false(nTimes, 1);
-
-    for i = 1:nTimes
-        atRisk(i) = cumRisk;
-        d_i = nEvents(i);
-        c_i = nCensAtTime(i);
-
-        if d_i > 0
-            Sprev = Sprev * (1 - d_i / cumRisk);
-            keepIdx(i) = true;
-        end
-        surv(i) = Sprev;
-
-        % Greenwood term (only add for event times)
-        if d_i > 0 && cumRisk > d_i
-            if i == 1
-                greenwoodSum(i) = d_i / (cumRisk * (cumRisk - d_i));
-            else
-                greenwoodSum(i) = greenwoodSum(i-1) + d_i / (cumRisk * (cumRisk - d_i));
-            end
-        else
-            if i == 1
-                greenwoodSum(i) = 0;
-            else
-                greenwoodSum(i) = greenwoodSum(i-1);
-            end
-        end
-
-        cumRisk = cumRisk - d_i - c_i;
-    end
-
-    % --- Confidence bounds (Greenwood pointwise) ---
-    SE = surv .* sqrt(greenwoodSum);
-    lower = max(0, surv - z .* SE);
-    upper = min(1, surv + z .* SE);
-
-    % --- Filter to event times only for output ---
-    if any(keepIdx)
-        outTime     = eventTimes(keepIdx);
-        outSurv     = surv(keepIdx);
-        outLower    = lower(keepIdx);
-        outUpper    = upper(keepIdx);
-        outAtRisk   = atRisk(keepIdx);
-        outEvents   = nEvents(keepIdx);
-        outCensored = nCensAtTime(keepIdx);
-    else
-        % No failures: return single point
-        outTime     = max(t);
-        outSurv     = 1;
-        outLower    = 1;
-        outUpper    = 1;
-        outAtRisk   = n;
-        outEvents   = 0;
-        outCensored = sum(c);
-    end
+    [outSurv, outTime, outLower, outUpper] = ecdf(times, Censored=censored, Alpha=1-confidence, Function='survivor');
 
     % --- Median survival ---
     belowHalf = find(outSurv <= 0.5, 1, 'first');
@@ -146,8 +55,6 @@ function result = kaplanMeier(data, varargin)
     result.survival       = outSurv;
     result.lower          = outLower;
     result.upper          = outUpper;
-    result.atRisk         = outAtRisk;
-    result.events         = outEvents;
     result.censored       = outCensored;
     result.medianSurvival = medianSurvival;
     result.confidence     = confidence;

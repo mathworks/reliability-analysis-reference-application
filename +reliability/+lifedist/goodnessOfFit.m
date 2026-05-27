@@ -69,7 +69,7 @@ function result = goodnessOfFit(data, varargin)
         % ecdf with 'Censoring' computes the KM estimator (Statistics Toolbox)
         [S_km, t_km] = ecdf(times, 'Censoring', censored, ...
                             'Function', 'survivor');
-        S_fitted = 1 - cdf(pd, t_km);
+        S_fitted = cdf(pd, t_km, 'upper');
         KS = max(abs(S_km - S_fitted));
         ksPValue = computeKSpValue(KS, nFail);
     end

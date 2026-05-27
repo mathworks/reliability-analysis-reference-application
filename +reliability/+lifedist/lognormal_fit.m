@@ -20,11 +20,6 @@ function result = lognormal_fit(time, censor, varargin)
     result.n_failed       = result.nFailed;
     result.n_censored     = result.nCensored;
 
-    % Approximate standard errors from confidence bounds
-    z = norminv((1 + result.confidence) / 2);
-    result.mu_se    = (result.muBounds(2) - result.muBounds(1)) / (2 * z);
-    result.sigma_se = (result.sigmaBounds(2) - result.sigmaBounds(1)) / (2 * z);
-
     % Goodness-of-fit tests
     gof = reliability.lifedist.goodnessOfFit(time, double(censor), 'Lognormal', result);
     result.ad_statistic = gof.andersonDarling;
