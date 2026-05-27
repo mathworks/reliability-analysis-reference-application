@@ -24,8 +24,8 @@ function result = goodnessOfFit(data, varargin)
 % Notes:
 %   For censored data, the K-S test uses the Kaplan-Meier survival estimate
 %   (via MATLAB's ecdf) compared against the fitted parametric survival
-%   function. The A-D test uses only uncensored observations and is known
-%   to be biased with censored data — rely on the K-S test instead.
+%   function. The A-D test is unsupported with censored data and the
+%   function returns [] for both andersonDarling and adPValue in that case.
 %
 % Example:
 %   t = [100; 200; 150; 300; 250; 180; 220; 280; 320; 160];
@@ -55,15 +55,9 @@ function result = goodnessOfFit(data, varargin)
         % Complete data: use MATLAB's adtest (Statistics Toolbox)
         [~, adPValue, AD] = adtest(tFail, 'Distribution', pd);
     else
-        % Censored data: A-D on failures only (biased — not valid for
-        % censored data; rely on K-S test instead)
-        F = cdf(pd, tFail);
-        F = max(F, 1e-15);
-        F = min(F, 1 - 1e-15);
-        iVec = (1:nFail)';
-        AD = -nFail - (1/nFail) * sum((2*iVec - 1) .* ...
-            (log(F) + log(1 - F(nFail + 1 - iVec))));
-        adPValue = computeADpValue(AD, nFail);
+        % Censored data: A-D not valid (rely on K-S via Kaplan-Meier)
+        AD = [];
+        adPValue = [];
     end
 
     % --- Kolmogorov-Smirnov test ---
@@ -89,27 +83,6 @@ function result = goodnessOfFit(data, varargin)
     result.BIC               = params.BIC;
     result.logLikelihood     = params.logLikelihood;
     result.distribution      = distribution;
-end
-
-%--------------------------------------------------------------------------
-function pval = computeADpValue(AD, n)
-% computeADpValue Approximate p-value for Anderson-Darling statistic
-%   Used only for censored-data fallback (failures-only AD).
-%   Uses the modified AD statistic and D'Agostino & Stephens (1986).
-
-    ADstar = AD * (1 + 0.75/n + 2.25/n^2);
-
-    if ADstar >= 0.6
-        pval = exp(1.2937 - 5.709*ADstar + 0.0186*ADstar^2);
-    elseif ADstar > 0.34
-        pval = exp(0.9177 - 4.279*ADstar - 0.1518*ADstar^2);
-    elseif ADstar > 0.2
-        pval = 1 - exp(-8.318 + 42.796*ADstar - 59.938*ADstar^2);
-    else
-        pval = 1 - exp(-13.436 + 101.14*ADstar - 223.73*ADstar^2);
-    end
-
-    pval = max(0, min(1, pval));
 end
 
 %--------------------------------------------------------------------------
@@ -166,3 +139,4 @@ function [times, censored, distribution, params] = parseInputs(data, varargin)
     end
     distribution = char(distribution);
 end
+

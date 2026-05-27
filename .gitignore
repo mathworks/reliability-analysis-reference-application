@@ -8,9 +8,15 @@ StandaloneDesktopApp1/
 demos/
 docs/
 
+# Tests are internal-only; not part of the public release
+tests/
+
 # Claude Code config
 .claude/
+app/.claude/
 CLAUDE.md
+AGENTS.MD
+EXAMPLES.MD
 
 # MATLAB Project File
 Reliability-MATLAB.prj
