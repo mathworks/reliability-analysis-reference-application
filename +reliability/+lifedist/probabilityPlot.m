@@ -82,6 +82,10 @@ function [hFig, plotData] = probabilityPlot(data, varargin)
     axHandle.XLabel.FontSize  = 12;
     axHandle.YLabel.FontSize  = 12;
 
+    % UIAxes labels minor log ticks (1500, 2000, ...) which collide on
+    % narrow embedded axes; rotate them so they remain readable.
+    axHandle.XTickLabelRotation = 30;
+
     legend(axHandle, 'Location', 'southeast', 'FontSize', 11);
 
     plotData.t        = times;
