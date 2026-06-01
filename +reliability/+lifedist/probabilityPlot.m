@@ -53,13 +53,31 @@ function [hFig, plotData] = probabilityPlot(data, varargin)
     end
     probplot(axHandle, distribution, times, censored);
     grid(axHandle, 'on');
-    legend(axHandle, {'Quantile Line', 'Data'}, 'Location', 'southeast');
 
-    if ~isempty(titleStr)
-        title(axHandle, titleStr);
+    % Restyle failures (blue filled circles) and rename the reference line
+    failLine = findobj(axHandle, 'Tag', 'data');
+    if ~isempty(failLine)
+        failLine.Marker          = 'o';
+        failLine.MarkerEdgeColor = 'b';
+        failLine.MarkerFaceColor = 'b';
+        failLine.MarkerSize      = 4;
+        failLine.DisplayName     = 'Failures';
+    end
+    refLine = findobj(axHandle, 'Tag', 'reference');
+    if ~isempty(refLine)
+        refLine.DisplayName = 'Quantile Line';
     end
 
-    plotData.t = times;
+    if isempty(titleStr) || strlength(string(titleStr)) == 0
+        title(axHandle, sprintf('%s Probability Plot', distribution));
+    else
+        title(axHandle, titleStr);
+    end
+    xlabel(axHandle, 'Time to Failure');
+
+    legend(axHandle, 'Location', 'southeast');
+
+    plotData.t        = times;
     plotData.censored = censored;
 end
 
