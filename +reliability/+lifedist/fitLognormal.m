@@ -76,8 +76,9 @@ function result = fitLognormal(data, varargin)
     result.nTotal        = n;
     result.nFailed       = sum(~censored);
     result.nCensored     = n - result.nFailed;
-    result.mu_se         = pd.ParameterCovariance(1,1);
-    result.sigma_se      = pd.ParameterCovariance(2,2);
+    z                    = norminv((1 + confidence) / 2);
+    result.mu_se         = (muCI(2)    - muCI(1))    / (2 * z);
+    result.sigma_se      = (sigmaCI(2) - sigmaCI(1)) / (2 * z);
 end
 
 %--------------------------------------------------------------------------

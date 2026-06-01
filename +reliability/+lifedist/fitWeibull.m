@@ -74,8 +74,9 @@ function result = fitWeibull(data, varargin)
     result.nTotal        = n;
     result.nFailed       = sum(~censored);
     result.nCensored     = n - result.nFailed;
-    result.shape_se      = pd.ParameterCovariance(2,2);
-    result.scale_se      = pd.ParameterCovariance(1,1);
+    z                    = norminv((1 + confidence) / 2);
+    result.shape_se      = (betaCI(2) - betaCI(1)) / (2 * z);
+    result.scale_se      = (etaCI(2)  - etaCI(1))  / (2 * z);
 end
 
 %--------------------------------------------------------------------------
