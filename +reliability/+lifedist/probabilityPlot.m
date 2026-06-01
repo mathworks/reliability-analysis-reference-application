@@ -60,7 +60,7 @@ function [hFig, plotData] = probabilityPlot(data, varargin)
         failLine.Marker          = 'o';
         failLine.MarkerEdgeColor = 'b';
         failLine.MarkerFaceColor = 'b';
-        failLine.MarkerSize      = 4;
+        failLine.MarkerSize      = 5;
         failLine.DisplayName     = 'Failures';
     end
     refLine = findobj(axHandle, 'Tag', 'reference');
@@ -75,7 +75,14 @@ function [hFig, plotData] = probabilityPlot(data, varargin)
     end
     xlabel(axHandle, 'Time to Failure');
 
-    legend(axHandle, 'Location', 'southeast');
+    % Sized for readability on small embedded UIAxes; still looks fine
+    % when the function is called standalone on a full figure.
+    axHandle.FontSize         = 12;
+    axHandle.Title.FontSize   = 13;
+    axHandle.XLabel.FontSize  = 12;
+    axHandle.YLabel.FontSize  = 12;
+
+    legend(axHandle, 'Location', 'southeast', 'FontSize', 11);
 
     plotData.t        = times;
     plotData.censored = censored;
