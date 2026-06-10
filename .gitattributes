@@ -1,0 +1,27 @@
+# Text files
+* text=auto
+*.m text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# MATLAB binary app and data formats
+*.mlapp binary
+*.mlappinstall binary
+*.mltbx binary
+*.mlx binary
+*.mat binary
+*.fig binary
+*.slx binary
+*.slxp binary
+*.mdl binary
+
+# Other binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.xls binary
+*.xlsx binary

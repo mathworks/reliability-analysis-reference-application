@@ -130,9 +130,13 @@ Reliability-MATLAB/
 +-- README.md
 ```
 
+## Contributing
+
+Contribution guidance is available in [CONTRIBUTING.md](CONTRIBUTING.md). External contributions may or may not be accepted; please open an issue before proposing a pull request.
+
 ## License
 
-The license is available in the [LICENSE.md](LICENSE.md) file in this repository.
+The license is available in the [LICENSE.txt](LICENSE.txt) file in this repository.
 
 ## Community Support
 
