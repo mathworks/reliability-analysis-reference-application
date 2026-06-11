@@ -4,6 +4,8 @@ A MATLAB&reg; reference application for reliability engineering workflows — li
 
 ![MATLAB](https://img.shields.io/badge/MATLAB-R2020b%2B-blue)
 
+[![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=mathworks/reliability-analysis-reference-application&file=app/ReliabilityMAT.mlapp)
+
 ![Main Launcher](Scr-main.png)
 
 ## Setup
